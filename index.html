@@ -335,6 +335,105 @@ main h1 button{letter-spacing:inherit}
  .startButtons button{min-width:11em}
 }
 @media(max-height:510px) and (orientation:landscape){.startButtons{padding-bottom:12px;font-size:16px}#cover img{width:min(100%,calc((100svh - 70px)*1.90476))}}
+
+.phrase{display:inline-flex;flex-direction:column;align-items:center;gap:.65em}
+@media(min-width:901px){
+ .board:has(.phrase) .cell{padding-bottom:5px;min-height:154px}
+ .board.finished:has(.phrase) .cell{min-height:83px}
+ .board:has(.phrase) .phrase{gap:1.04em}
+ .board.finished:has(.phrase) .cell:not(:has(.phrase)) .placed{padding-top:calc(1.04em + clamp(13px,1.03vw,17px))}
+ .board:not(.finished):has(.phrase) .cell:not(.done){min-height:164px}
+}
+.phrase small{font:clamp(13px,1.03vw,17px)/1.02 var(--sans);color:#744626}
+.signals{display:flex;gap:5px 12px;justify-content:center;flex-wrap:wrap}
+.signals .litNote{margin:10px 0 0}
+.otherTitle{text-align:center;margin:19px 0 16px;color:#ffdc95;font-size:1.07rem}
+@media(min-width:901px){
+ .cell:has(.phrase){padding-bottom:5px;min-height:154px}
+ .finished .cell:has(.phrase){min-height:83px}
+ .cell:has(.phrase) .retry{bottom:-13px}
+ .steps.many{gap:.28vw;font-size:clamp(12px,.99vw,16px)}
+ .steps.compact:not(.many){font-size:clamp(12px,1.08vw,17px);gap:.38vw}
+ .selectRows.nounMenu{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(8,auto);gap:9px 14px}
+ dialog:has(.nounMenu){width:min(735px,92vw)}
+ .nounMenu button{font-size:1.03rem;gap:.7em}
+ .nounMenu button span{min-width:1.4em}
+ .steps.many .step{height:2.13em;width:2.13em}
+ .tray .previous{gap:.52em .66em}
+ .previous .stored{font-size:clamp(.95rem,1.14vw,1.27rem);padding-inline:.65em}
+}
+@media(min-width:901px) and (max-width:1170px){.steps.many{display:none}.bar:has(.many){grid-template-columns:1fr 1fr}}
+@media(max-width:900px){
+ .cell:has(.phrase){min-height:85px}
+ .phrase{align-items:start;gap:5px}
+ .finished .phrase{align-items:center}
+ .finished .cell:has(.phrase){min-height:75px}
+ .signals .litNote{font-size:.84rem;padding:.4em .7em}
+}
+@media(max-width:490px){
+ .slot:has([data-act="note-ивин"]),.slot:has([data-act="note-авин"]){font-size:clamp(.72rem,3.5vw,.94rem)}
+ .conclusion{flex-wrap:wrap;gap:5px}
+}
+
+.word.sueta .affix:before{display:none}
+.word.full.sueta .affix{text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:1.5px}
+.aboutWord{color:inherit;gap:.36em}
+.aboutWord .attention{font-size:.8rem}
+.suetaLink{border:1px solid #cc9e55;border-radius:9px;padding:.24em .65em;color:#6c3d12;background:#ffedc6}
+#game.octet .columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0!important}
+.octet .board .columns .cell{flex-direction:column;align-items:center;justify-content:center;height:auto;min-height:0;gap:clamp(15px,2.45vh,25px);padding:clamp(12px,1.6vh,19px) 4px clamp(14px,1.9vh,21px)}
+.octet .cell+.cell:before{width:1px;height:auto;inset:3% auto 3% 0;background:linear-gradient(transparent,#c19f68,transparent)}
+.octet .cell:nth-child(4n+1):before,.octet .cell:after{display:none}
+.octet .cell:nth-child(n+5){border-top:1px solid #d9bd8a}
+.octet .opts{width:100%;gap:5%;justify-content:center}
+.octet .pick{height:clamp(34px,4.75vh,54px);width:40%;max-width:135px;font-size:clamp(1.06rem,1.49vw,1.65rem)}
+.octet .cell .word{font-size:clamp(1.2rem,1.86vw,2.12rem);margin:0}
+.octet .retry{bottom:1px;left:auto;font-size:.72rem}
+.octet .cell.done .placed{width:100%;justify-content:center;height:auto;gap:.55em;flex-direction:column}
+.octet .stamp{font-size:1rem;margin:0}
+.octet .board.finished .cell{padding:clamp(14px,2.15vh,24px) 2px 11px}
+.octet .conclusion{flex-wrap:wrap;gap:.4em 1.4em;font-size:clamp(1rem,1.34vw,1.4rem)}
+.octet .conclusion b{font-size:1.24em;margin-right:.22em}
+.octet .tray .slot{width:89%;font-size:clamp(.93rem,1.36vw,1.55rem);height:clamp(37px,5vh,53px)}
+.octet .signals{gap:4px 12px}
+.octet .litNote{font-size:clamp(.82rem,1.05vw,1.14rem);padding:.3em .65em}
+.octet .previous{padding-top:8px;margin-top:9px}
+.octet .tray{padding-bottom:10px}
+@media(min-width:901px){
+ .selectRows.nounMenu{grid-template-rows:repeat(7,auto)}
+ .nounMenu button{gap:.55em}
+ body:has(.octet) main{padding-block:12px}
+ body:has(.octet) #game{margin-top:16px}
+ body:has(.octet) #tools{margin-top:14px}
+}
+@media(max-width:900px){
+ .octet .cell .word,.octet .board.finished .cell .word{font-size:clamp(1rem,2.65vw,1.25rem)!important}
+ .octet .cell .pick{width:45%;font-size:1rem;height:36px}
+ .octet .tray .slots{grid-template-columns:repeat(4,1fr);gap:9px 3px}
+ .octet .tray .slot{height:30px;font-size:1.02rem}
+ .octet .cell .placed .stamp{display:none}
+ .octet .signals .litNote{font-size:.79rem;gap:.35em}
+ .octet .signals .litNote strong{display:none}
+ .octet .tray .previous{gap:6px}
+ .octet .stored{font-size:.9rem}
+}
+@media(max-width:665px){
+ #game.octet .columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .octet .cell:nth-child(odd):before{display:none}
+ .octet .cell:nth-child(n+3){border-top:1px solid #d9bd8a}
+ .octet .board .columns .cell{padding:8px 1px 13px;gap:13px}
+ .octet .board.finished .columns .cell{padding:13px 0 8px}
+ .octet .cell .word,.octet .board.finished .cell .word{font-size:clamp(.94rem,4.6vw,1.22rem)!important}
+ .octet .cell .pick{height:34px}
+ .octet .board{padding:10px}
+ .octet .cell .opts{gap:3%}
+ .octet .cell .pick{width:46%}
+ .octet .retry{font-size:.64rem}
+ .octet .conclusion{flex-direction:column;font-size:.96rem}
+ .octet .tray .slot{width:94%;font-size:.96rem}
+ .octet .signals{gap:4px}
+ .octet .litNote{margin-top:8px;padding:.24em .38em}
+}
 </style>
 </head>
 <body class="opening">
@@ -383,15 +482,28 @@ const groups=[
  ['тельств','тильств','доказа|о вмеша|о руча|о препира|о разбира|о'],
  ['ин','ен','глуб|а шир|а тиш|а сед|а толщ|а'],
  ['ник','нек','двор| дач| пут| лыж| охот|'],
+ ['ет','ят','ма|а нищ|а су|а'],
+ ['от','ат','прав|а крас|а чист|а тесн|а добр|а'],
+ ['ер','ир','дизайн| трен| блог| тост| танк|'],
+ ['овин','авин','котл|а горл|а седл|а мешк|а луг|а'],
+ ['евин','ивин','сердц|а моч|а хрящ|а'],
  ['инств','енств','больш|о|инств перв|о|енств меньш|о|инств нищ|о|енств старш|о|инств']
 ];
 const total=groups.length-1, adj=8;
 const names=['Прилагательные','Существительные','Вперемешку','Работа над ошибками'];
 const words=groups.flatMap(([s,f,raw],g)=>raw.split(' ').map((item,i)=>{
  let [start,end,y=s]=item.split('|'),n=y===s?f:s;
+ if(s==='ет'&&start!=='ма')n='ит';
  if(g===6&&i%2===1)n='чет';
  return {id:g*5+i,g,start,end,y,n,word:start+y+end,pair:g===total};
-}));
+})).reduce((bank,w)=>{bank[w.id]=w;return bank},[]);
+const indices=g=>words.filter(w=>w.g===g).map(w=>w.id);
+const basic=Array.from({length:18},(_,g)=>indices(g));
+const nounRows=[...basic.slice(adj),[...indices(18),...indices(19)],indices(20),[...indices(22),...indices(21)],indices(total)];
+const comparisonIndex=nounRows.length-1;
+const nounIndex=id=>nounRows.findIndex(line=>line.includes(id));
+const combined=()=>S.mode===1&&ids().length===8;
+const specialWord=w=>w.word==='суета';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const paths={
  sound:'M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8 M19 5q7 7 0 14',
@@ -411,20 +523,21 @@ const label=s=>'‑'+s+'‑';
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const chunks=a=>Array.from({length:Math.ceil(a.length/5)},(_,i)=>a.slice(5*i,5*i+5));
 function mixed(){
- // Один и тот же суффикс не повторяется в пределах пятёрки.
- let pile=Array.from({length:total},(_,g)=>shuffle(words.filter(w=>w.g===g).map(w=>w.id)));
- let lines=Array.from({length:total},()=>[]),order=shuffle(pile);
- order.forEach((g,i)=>g.forEach((id,j)=>lines[(i+j*3)%total].push(id)));
- return shuffle(lines).map(shuffle);
+ // Разносим слова каждого ряда по разным экранам и выравниваем их размеры.
+ const groupsOfIds=shuffle(Array.from({length:total},(_,g)=>shuffle(indices(g))));
+ const rows=Array.from({length:Math.ceil(groupsOfIds.flat().length/5)},()=>[]);
+ let i=0;
+ for(const line of groupsOfIds)for(const id of line)rows[i++%rows.length].push(id);
+ return rows.map(shuffle)
 }
 function fresh(){return {mode:0,pos:[0,0,0,0],mix:mixed(),review:[],records:{},errors:{},sound:true,seen:[]}}
-const storageKey='constant-suffixes.ru.v4';
+const storageKey='constant-suffixes.ru.v6';
 function upgrade(old){
  const out=fresh();
  if(!old?.records)return out;
  // Оставляем результаты только там, где слово и варианты ответа не изменились.
  const removed=new Set([9,12,13,14,35,36,37,38,39,45,46,47,48,49,52,53,54,55,56,57,58,59]);
- const convert=id=>removed.has(id)?null:renumber(id>=70?id+10:id);
+ const convert=id=>removed.has(id)?null:movePair(renumber(id>=70?id+10:id));
  out.sound=old.sound;
  for(let [k,e] of Object.entries(old.errors||{})){
   let id=convert(+k);if(words[id])out.errors[id]=e;
@@ -434,7 +547,7 @@ function upgrade(old){
    if(m===3)continue;
    for(let which of ['ok','bad'])for(let before of r[which]){
      const id=convert(before); if(!words[id])continue;
-     const j=m===2?out.mix.findIndex(a=>a.includes(id)):m===1?words[id].g-adj:words[id].g;
+     const j=m===2?out.mix.findIndex(a=>a.includes(id)):m===1?nounIndex(id):words[id].g;
      if(j<0)continue;
      const rec=out.records[m+'_'+j]??={ok:[],bad:[],flip:shuffle([1,0,0,1,0])};
      rec[which].push(id);
@@ -442,7 +555,7 @@ function upgrade(old){
    }
  }
  out.mode=old.mode===3?0:old.mode;
- out.pos[0]=old.pos[0];out.pos[1]=old.pos[1]===7?total-adj:old.pos[1];
+ out.pos[0]=old.pos[0];out.pos[1]=old.pos[1]===7?comparisonIndex:old.pos[1];
  if(out.mode===2)out.pos[2]=Math.max(0,out.mix.findIndex((_,i)=>out.records['2_'+i]?.ok.length!==5));
  return out
 }
@@ -468,14 +581,49 @@ function fromV3(o){
  if(out.pos[1]===9)out.pos[1]=10;
  return out
 }
+// Все старые идентификаторы, кроме ряда сравнения, остаются на своих местах.
+const movePair=id=>id>=90?id+25:id;
+function fromV4(old){
+ if(!old?.records || old.mix?.length!==18)return null;
+ const out={...old,pos:[...old.pos],seen:old.seen.map(movePair),review:old.review.map(row=>row.map(movePair)),records:{},errors:{}};
+ for(const [key,r] of Object.entries(old.records)){
+  out.records[key==='1_10'?'1_15':key]={...r,ok:r.ok.map(movePair),bad:r.bad.map(movePair)};
+ }
+ for(const [id,e] of Object.entries(old.errors))out.errors[movePair(+id)]=e;
+ if(out.pos[1]===10)out.pos[1]=15;
+ return out;
+}
+const layout=(state,mode)=>[basic.slice(0,adj),nounRows,state.mix,state.review][mode];
+const positions=n=>shuffle(Array.from({length:n},(_,i)=>i%2||i===n-1&&n%2&&Math.random()>.5?1:0));
+// Отработанные падежные формы не переносят свои баллы на новые слова.
+function mergeProgress(o){
+ if(!o?.records)return null;
+ const out=fresh(), keep=id=>!!words[id]&&id!==92&&id!==112;
+ const row=k=>k<10?k:[10,10,11,12,12,13][k-10]??0;
+ out.sound=o.sound;out.mode=o.mode;out.pos=[o.pos[0],row(o.pos[1]),0,0];
+ out.seen=o.seen.filter(keep);
+ out.errors=Object.fromEntries(Object.entries(o.errors).filter(([id])=>keep(+id)));
+ out.review=chunks(o.review.flat().filter(keep));
+ if(out.mode===3&&!out.review.length)out.mode=1;
+ for(const [key,r] of Object.entries(o.records)){
+  const [m,i]=key.split('_').map(Number),rows=layout(out,m);
+  for(const field of ['ok','bad'])for(const id of r[field].filter(keep)){
+   const j=rows.findIndex(line=>line.includes(id));if(j<0)continue;
+   const target=out.records[m+'_'+j]??={ok:[],bad:[],flip:positions(rows[j].length)};
+   target[field].push(id);
+  }
+ }
+ for(const m of [2,3])out.pos[m]=Math.max(0,layout(out,m).findIndex((line,i)=>out.records[m+'_'+i]?.ok.length!==line.length));
+ return out
+}
 let S;
-try{const read=k=>JSON.parse(localStorage.getItem(k)); S=read(storageKey)||fromV3(read('constant-suffixes.ru.v3'))||upgrade(read('constant-suffixes.ru.v2'))}catch{}
+try{const read=k=>JSON.parse(localStorage.getItem(k)); S=read(storageKey)||mergeProgress(read('constant-suffixes.ru.v5')||fromV4(read('constant-suffixes.ru.v4')||fromV3(read('constant-suffixes.ru.v3'))))||upgrade(read('constant-suffixes.ru.v2'))}catch{}
 if(!S?.records||!S.mix||!S.pos||!S.errors||!S.seen)S=fresh();
 const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(S))}catch{}};
-const lists=()=>[chunks(words.slice(0,5*adj).map(w=>w.id)),chunks(words.slice(5*adj).map(w=>w.id)),S.mix,S.review][S.mode];
+const lists=()=>layout(S,S.mode);
 const pos=()=>S.pos[S.mode], key=(i=pos())=>S.mode+'_'+i, ids=()=>lists()[pos()];
 function get(i=pos()){
- return S.records[key(i)]??={ok:[],bad:[],flip:shuffle([1,0,0,1,Math.random()>.5?1:0])};
+ return S.records[key(i)]??={ok:[],bad:[],flip:positions(lists()[i].length)};
 }
 function complete(i=pos()){return get(i).ok.length===lists()[i].length}
 const pending=()=>Object.keys(S.errors).map(Number).filter(id=>!S.errors[id].fixed);
@@ -499,17 +647,28 @@ function popup(title,html){
 }
 function btn(a,txt,c='',title=''){return '<button data-act="'+a+'" class="'+c+'" '+(title?'aria-label="'+title+'" title="'+title+'"':'')+'>'+txt+'</button>'}
 function word(w,done=false){
- return '<span class="word '+(done?'full':'')+'">'+w.start+'<span class="affix" style="--len:'+w.y.length+'">'+(done?w.y:'')+'</span>'+w.end+'</span>'
+ return '<span class="word '+(specialWord(w)?'sueta ':'')+(done?'full':'')+'">'+w.start+'<span class="affix" style="--len:'+w.y.length+'">'+(done?w.y:'')+'</span>'+w.end+'</span>'
 }
-function solved(w){return '<div class="placed">'+word(w,true)+'<span class="stamp">'+icon('tick')+'</span></div>'}
+function solved(w){
+ const item=specialWord(w)?btn('sueta',word(w,true)+'<span class="attention" aria-hidden="true">?</span>','aboutWord','Суета. Почему пишем Е?'):word(w,true);
+ return '<div class="placed">'+item+'<span class="stamp">'+icon('tick')+'</span></div>'
+}
 function cell(id,i){
  let w=words[id],r=get(),done=r.ok.includes(id),err=r.bad.includes(id),options=r.flip[i]?[w.n,w.y]:[w.y,w.n];
  return '<div class="cell '+(w.y.length>5?'long ':'')+(done?'done':'')+'" data-id="'+id+'">'+(done?solved(w):
- '<div class="opts">'+options.map(s=>'<button class="pick" data-val="'+s+'" aria-label="'+w.start+' пропуск '+w.end+', вариант '+s+'" '+(err&&w.n===s?'disabled':'')+'>'+label(s)+'</button>').join('')+'</div>'+word(w)+'<span class="retry">'+(err?'Попробуйте ещё':'')+'</span>')+'</div>'
+ '<div class="opts">'+options.map(s=>'<button class="pick" data-val="'+s+'" aria-label="'+w.start+' пропуск '+w.end+', вариант '+s+'" '+(err&&w.n===s?'disabled':'')+'>' + (specialWord(w)?s:label(s))+'</button>').join('')+'</div>'+word(w)+'<span class="retry">'+(err?'Попробуйте ещё':'')+'</span>')+'</div>'
 }
-function shortName(g){return g===total?'‑инств‑ / ‑енств‑':label(groups[g][0])}
+function shortName(g){return g===18?'‑ет‑ / ‑от‑':g===22?'‑евин‑ / ‑овин‑':g===total?'‑инств‑ / ‑енств‑':label(groups[g][0])}
 // Янтарные карточки объясняют, где сочетание встречается в другой роли.
 const notes={
+ ят:['ма́яться → маета́','Слова родственны. В глаголе перед -ть пишется Я, а в существительном на этом месте начинается суффикс -ет-. Сравните «нет маеты́», «весь день одна маета́».',
+ 'А как же суета́?','По А. Н. Тихонову, в слове «суета́» корень сует- и окончание -а. Буква Е входит в корень.','Когда пишем -ят-','В других словах такой суффикс есть. Сравните «утя́та» и «масля́та».'],
+ ит:['суета́','В слове «суета́» тоже пишем Е. По А. Н. Тихонову, сует- — корень.','ни́щий → нищета́','В существительном нищета́ пишем -ет-. Буква Е сохраняется и в форме «в нищете́».','Ещё одно слово с -ет-','В. В. Лопатин и И. С. Улуханов приводят также слово «синета́» с пометами «областное» и «просторечное». В обычной речи скажем «синева́».','Когда пишем -ит-','В названии болезни «бронхи́т» есть другой суффикс — ударный -ит-.'],
+ ат:['пра́вый → правота́','В названиях отвлечённых признаков этого ряда пишется безударный суффикс -от-. Ещё примеры — глухота́, быстрота́, простота́.','Когда пишем -ат-','В словах «мыша́та» и «медвежа́та» суффикс -ат- стоит под ударением. Это названия детёнышей.'],
+ ир:['диза́йн → диза́йнер','В словах «диза́йнер», «тре́нер» и «бло́гер» без ударения пишем -ер-.','Когда пишем -ир-','В словах «бригади́р» и «команди́р» выделяется другой суффикс — ударный -ир-.'],
+ авин:['котёл → котлови́на','В суффиксе -овин- ударение падает на И. Запоминаем первую гласную О. Сравните «го́рло → горлови́на».','Сравните с -евин-','У слова «сердцеви́на» другая первая гласная суффикса — Е. Оба написания существуют.'],
+ ивин:['се́рдце → сердцеви́на','В суффиксе -евин- ударение падает на И. Первая гласная — Е. Она сохраняется при склонении. Сравните «нет сердцеви́ны», «в сердцеви́не».','хрящ → хрящеви́на','Сравните «мочеви́на» и «хрящеви́на». В обоих словах после шипящей пишем -евин-. В слове «котлови́на» суффикс начинается с О.'],
+
  иньк:['красный → кра́сненький','В суффиксе -еньк- пишем Е. Варианта с И у прилагательных нет.','ти́хий → ти́хонький','После Г, К, Х встречается и -оньк-. Сравните «мя́генький» и «мя́гонький».'],
  нек:['фокус → фо́кусник','В названиях людей с суффиксом -ник- пишем И. При склонении она сохраняется. Сравните «дво́рник — дво́рника».'],
  чев:['ключ · ев · ой','В слове «ключевой» буква Ч принадлежит корню ключ-, а за ней идёт суффикс -ев-.'],
@@ -531,11 +690,17 @@ const notes={
  ен:['пламя → в пла́мени','У существительных на -мя в косвенных падежах появляется -ен-. Сравните «время — нет вре́мени», «имя — по и́мени».','глубина́ · ширина́','Здесь -ин- образует новое существительное со значением признака.']
 };
 const specialNote={
+ ят:'маета́ · утя́та',
+ ит:'нищета́ · бронхи́т',
+ ат:'правота́ · мыша́та',
+ ир:'диза́йнер · бригади́р',
+
  иньк:'кра́сненький · ти́хонький',
  ест:'го́ресть → го́рестный · до́блесть → до́блестный',
  ешк:'ка́мешек → ка́мешка · голове́шка',
  ен:'пла́мя → в пла́мени · вре́мя → нет вре́мени'
 };
+const otherUse=new Set(['ят','ит','ир','ат']);
 const dangerTitle='Нет таких суффиксов!';
 const marker='<span class="attention" aria-hidden="true">!</span>';
 function noteText(n){
@@ -544,7 +709,7 @@ function noteText(n){
  return html;
 }
 function explain(n){
- const w=words.find(x=>x.n===n);
+ const w=words.find(x=>x?.n===n);
  if(!w||!notes[n])return;
  popup(label(n)+' и '+label(w.y),'<div class="noteExamples">'+noteText(n)+'</div><div class="goodLine">'+label(w.y)+' &nbsp; '+word(w,true)+'</div>'+btn('close','Понятно','gold'));
 }
@@ -552,10 +717,10 @@ function lit(n){
  return !!specialNote[n] && (n!=='ест'||get().ok.some(id=>words[id].n===n));
 }
 function signal(n){
- const title=n==='ест'?'Исключения':'Особый случай';
+ const title=n==='ест'?'Исключения':otherUse.has(n)?'Сравните':'Особый случай';
  return btn('note-'+n,marker+'<strong>'+title+'</strong><span>'+specialNote[n]+'</span>','litNote');
 }
-const isPair=()=>S.mode===1&&pos()===total-adj;
+const isPair=()=>S.mode===1&&pos()===comparisonIndex;
 function dropped(w){
  if(w.pair)return get().ok.includes(w.id)?icon('tick'):icon('close');
  return btn('note-'+w.n,label(w.n)+(lit(w.n)?marker:''),'token','Пояснение к '+label(w.n))
@@ -570,11 +735,11 @@ function collection(){
  const previous=[...new Set(S.seen.map(id=>words[id]).filter(w=>w&&!w.pair&&(S.mode>1||(w.g<adj?0:1)===S.mode)).map(w=>w.n))].filter(n=>!now.includes(n));
  const alerts=[...new Set(now.filter(lit))];
  const heading=ids().every(id=>words[id].pair)?'<div class="historyTitle">Варианты из предыдущих рядов</div>':'';
- return alerts.map(signal).join('')+(previous.length?heading+'<div class="previous">'+previous.map(n=>btn('note-'+n,label(n)+(specialNote[n]?marker:''),'stored '+(specialNote[n]?'amber':''),'Пояснение к '+label(n))).join('')+'</div>':'')
+ return (alerts.length?'<div class="signals">'+alerts.map(signal).join('')+'</div>':'')+(previous.length?heading+'<div class="previous">'+previous.map(n=>btn('note-'+n,label(n)+(specialNote[n]?marker:''),'stored '+(specialNote[n]?'amber':''),'Пояснение к '+label(n))).join('')+'</div>':'')
 }
 function glass(){
  const onlyPair=ids().every(id=>words[id].pair);
- const title=dangerTitle;
+ const title=ids().every(id=>otherUse.has(words[id].n))?'Не путайте суффиксы!':dangerTitle;
  return '<div class="tray '+(onlyPair?'comparison':'glass')+'"><div class="caption">'+icon(onlyPair?'book':'alert')+(onlyPair?'Оба суффикса существуют':title)+'</div>'+
  
  '<div class="slots" style="--count:'+ids().length+'">'+ids().map(trayCell).join('')+'</div><div class="history">'+collection()+'</div></div>';
@@ -582,7 +747,7 @@ function glass(){
 function progress(){
  const idx=pos(),rows=lists(),r=get();
  return btn('choose',icon('list')+'Ряд '+(idx+1)+' из '+rows.length+icon('down'),'rowPicker')+
- '<div class="steps '+(rows.length>9?'compact':'')+'">'+rows.map((line,i)=>btn('row-'+i,complete(i)?icon('tick'):i+1,'step '+(complete(i)?'passed ':'')+(idx===i?'current':''),'Ряд '+(i+1)+(S.mode===1&&i===total-adj?' · Сравнение':''))).join('')+'</div>'+
+ '<div class="steps '+(rows.length>18?'compact many':rows.length>9?'compact':'')+'">'+rows.map((line,i)=>btn('row-'+i,complete(i)?icon('tick'):i+1,'step '+(complete(i)?'passed ':'')+(idx===i?'current':''),'Ряд '+(i+1)+(S.mode===1&&i===comparisonIndex?' · Сравнение':''))).join('')+'</div>'+
  '<div class="score">'+icon('tick')+'<span>'+r.ok.length+' из '+ids().length+'</span></div>';
 }
 function tools(){
@@ -593,7 +758,7 @@ function render(){
  epoch++;busy.clear();activeAnimations.forEach(a=>a.cancel());activeAnimations.clear();$$('.fly').forEach(t=>t.remove());
  if(dlg.open)dlg.close();$('#live').textContent='';
  $('nav').innerHTML=names.slice(0,3).map((name,i)=>'<button data-act="mode-'+i+'" aria-pressed="'+(S.mode===i)+'">'+(i===2?icon('mix'):'')+name+'</button>').join('');
- let special=isPair()||S.mode===3;
+ let special=isPair()||S.mode===3;$('#game').classList.toggle('octet',combined());
  $('#game').innerHTML='<div class="bar">'+progress()+'</div>'+
  (special?'<div class="tag">'+(isPair()?'Сравнение · Оба суффикса существуют':names[3])+'</div>':'')+
  '<div class="board" style="--count:'+ids().length+'"><div class="columns">'+ids().map(cell).join('')+'</div><div class="conclusion"></div></div>'+
@@ -612,7 +777,8 @@ function fit(){
  $$('.cell .word').forEach(el=>{
  let box=el.closest('.cell');el.style.removeProperty('font-size');
  let available=box.clientWidth-22;
- if(matchMedia('(max-width: 900px)').matches)available=box.clientWidth*.529;
+ if(!combined()&&matchMedia('(max-width: 900px)').matches)available=box.clientWidth*.529;
+ if(el.classList.contains('sueta'))available-=25;
  const width=el.getBoundingClientRect().width;
  if(width>available)el.style.fontSize=Math.max(13,parseFloat(getComputedStyle(el).fontSize)*available/width)+'px';
  })
@@ -622,9 +788,14 @@ function finish(){
  const board=$('.board');
  board.classList.add('finished');
  let answer='';
- if(mode<2&&!isPair()){
+ if(combined()){
+  answer=g===18?'<span><b>‑ет‑</b> маета́, нищета́</span><span><b>‑от‑</b> правота́, красота́</span>'+btn('sueta','суета́ · Е в корне','suetaLink'):
+   '<span><b>‑евин‑</b> хрящеви́на</span><span><b>‑овин‑</b> котлови́на</span>';
+ }else if(mode<2&&!isPair()){
   const v=s.match(/[аеёиоуыэюя]/)[0].toUpperCase();
   answer='<b>'+label(s)+'</b> <span>Только с буквой '+v+'</span>';
+  if(s==='ет')answer='<b>‑ет‑</b><span>ма́яться → маета́ &nbsp; · &nbsp; ни́щий → нищета́</span>';
+  if(s==='овин'||s==='евин')answer='<b>'+label(s)+'</b><span>Первая гласная — '+v+'. Ударение на И</span>';
   if(s==='есть')answer='<b>‑есть‑</b> <span>В этих словах после Ж и Ч пишем Е</span>';
  }else if(isPair()){
   answer='<span>большинство́, меньшинство́, старшинство́</span> <b>‑инств‑</b>';
@@ -633,7 +804,7 @@ function finish(){
   answer='<span>С первого раза</span> <b>'+(ids().length-get().bad.length)+' из '+ids().length+'</b>';
  }
  $('.conclusion').innerHTML=answer;
- $('.navNext').innerHTML=btn('next',all?'Итоги':mode===1&&pos()===total-adj-1?'Сравнить суффиксы':'Следующий ряд','gold');
+ $('.navNext').innerHTML=btn('next',all?'Итоги':mode===1&&pos()===comparisonIndex-1?'Сравнить суффиксы':'Следующий ряд','gold');
  $('#live').textContent=board.innerText; fit()
 }
 function fly(from,to,html,good){
@@ -685,7 +856,7 @@ async function pick(button){
 function change(mode,i){S.mode=mode;S.pos[mode]=i;render()}
 function clearMode(mode){Object.keys(S.records).forEach(k=>{if(k.startsWith(mode+'_'))delete S.records[k]});S.pos[mode]=0}
 function choose(){
- popup('Выбор ряда','<div class="selectRows">'+lists().map((line,i)=>btn('row-'+i,'<span>'+(i+1)+'</span> '+(S.mode<2?shortName(words[line[0]].g):'Ряд '+(i+1))+'<small>'+get(i).ok.length+' из '+line.length+'</small>',i===pos()?'selected':'')).join('')+'</div>')
+ popup('Выбор ряда','<div class="selectRows '+(S.mode===1?'nounMenu':'')+'">'+lists().map((line,i)=>btn('row-'+i,'<span>'+(i+1)+'</span> '+(S.mode<2?shortName(words[line[0]].g):'Ряд '+(i+1))+'<small>'+get(i).ok.length+' из '+line.length+'</small>',i===pos()?'selected':'')).join('')+'</div>')
 }
 // В «Итогах» показываем весь пройденный блок, независимо от числа ошибок.
 function reportGroups(lines){
@@ -711,7 +882,7 @@ function inspect(n){
  $$('.specimen').forEach(el=>el.setAttribute('aria-expanded','false'));
  if(!open){panel.innerHTML='';return}
  current.setAttribute('aria-expanded','true');
- const w=words.find(x=>x.n===n);
+ const w=words.find(x=>x?.n===n);
  panel.innerHTML='<div class="detailTop">'+(n==='ест'?'Исключения':specialNote[n]?'Особый случай':'Пояснение')+' &nbsp; '+label(n)+
   btn('inspect-'+n,icon('close'),'round','Свернуть пояснение')+'</div><div class="noteExamples">'+noteText(n)+'</div>'+
   '<div class="goodLine">'+label(w.y)+' &nbsp; '+word(w,true)+'</div>';
@@ -721,10 +892,12 @@ function inspect(n){
 function report(){
  const lines=lists(),arr=reportGroups(lines),two=arr.every(a=>a.length);
  const count=lines.reduce((n,row,i)=>n+get(i).bad.length,0),sum=lines.flat().length;
- const glassBody=arr.map((a,i)=>shelf(a,i,two)).join('');
+ const elsewhere=arr.flat().filter(n=>otherUse.has(n));
+ const glassBody=arr.map((a,i)=>shelf(a.filter(n=>!otherUse.has(n)),i,two)).join('')+
+ (elsewhere.length?'<div class="otherTitle">Встречаются в других словах</div>'+shelf(elsewhere,1,false):'');
  const hasSpecial=arr.flat().some(n=>specialNote[n]);
  const display=glassBody?
-   '<div class="glass finalTank"><div class="caption">'+icon('alert')+dangerTitle+'</div>'+glassBody+
+   '<div class="glass finalTank"><div class="caption">'+icon('alert')+(elsewhere.length===arr.flat().length?'Не путайте суффиксы!':dangerTitle)+'</div>'+glassBody+
    (hasSpecial?'<div class="legend">'+marker+' Особые случаи</div>':'')+
    '<div id="details" aria-live="polite"></div></div>':
    '<div class="paired">‑инств‑ и ‑енств‑<br>Оба суффикса существуют</div>';
@@ -746,7 +919,8 @@ function act(a){
   document.body.classList.remove('opening');$('#cover').hidden=true;$('main').hidden=false;
   if(cmd==='start')change(0,0);else render();
   window.scrollTo(0,0);$('main h1 button').focus({preventScroll:true});break;
- case 'cases':popup('Особые случаи','<div class="noteExamples"><h3>‑ят‑ &nbsp; Утята и маслята</h3><p>Так образуется множественное число и у названий грибов. Сравните «утёнок — утя́та» и «маслёнок — масля́та».</p></div><div class="selectRows">'+['ешк','ест','ен','иньк','чев','лев'].map(n=>btn('note-'+n,'<span>'+label(n)+'</span>'+notes[n][0])).join('')+'</div>');break;
+ case 'cases':popup('Особые случаи','<div class="noteExamples"><h3>‑ят‑ &nbsp; Утята и маслята</h3><p>Так образуется множественное число и у названий грибов. Сравните «утёнок — утя́та» и «маслёнок — масля́та».</p></div><div class="selectRows">'+['ят','ит','ат','ир','авин','ивин','ешк','ест','ен','иньк','чев','лев'].map(n=>btn('note-'+n,'<span>'+label(n)+'</span>'+notes[n][0])).join('')+'</div>');break;
+ case 'sueta':popup('Почему суета́?', '<div class="noteExamples"><h3>суета́ · су́етный · суети́ться</h3><p>Во всех трёх словах сохраняется Е. По словарю А. Н. Тихонова, в слове «суета́» корень <b>сует-</b> и окончание <b>-а</b>.</p><h3>маета́ · нищета́ · суета́</h3><p>Запоминаем написание вместе. В первых двух словах выделяем суффикс <b>-ет-</b>. В третьем буквы ЕТ входят в корень.</p></div>'+btn('close','Понятно','gold'));break;
  case 'note':explain(v);break;
  case 'inspect':inspect(v);break;
  case 'mode':change(+v,S.pos[+v]);break;
@@ -755,7 +929,7 @@ function act(a){
  case 'sound':S.sound=!S.sound;save();sound(true);let b=$('[data-act="sound"]');b.innerHTML=icon(S.sound?'sound':'mute');b.title=S.sound?'Выключить звук':'Включить звук';b.setAttribute('aria-label',b.title);break;
  case 'errors':showErrors();break;
  case 'review':if(pending().length){clearMode(3);S.review=chunks(shuffle(pending()));change(3,0)}break;
- case 'help':popup('Как заниматься','<p>Выберите для каждого слова один из двух вариантов. Начать можно с любого слова.</p><p>Верный суффикс займёт своё место. Неверный вариант упадёт в витрину. После перехода к следующему ряду одинаковые таблички объединяются. Нажмите на любую табличку, чтобы увидеть пояснение. Восклицательный знак отмечает особые случаи. По кнопке «Итоги» открывается вся витрина без повторов. Если вы ошиблись, заполните пропуск оставшимся вариантом.</p><p>После пяти слов появится вывод. Чтобы выбрать другой суффикс, нажмите «Ряд».</p><p>В конце блока существительных есть отдельный ряд для сравнения <b>‑инств‑</b> и <b>‑енств‑</b>. В нём оба суффикса существуют. В режиме «Вперемешку» собраны 90 слов из основных рядов.</p><p>Кнопка с книгой открывает раздел «Особые случаи».</p><p>В журнале «Ошибки» можно повторить трудные слова. Слово считается исправленным, если при повторении вы сразу выбрали верный вариант.</p><p>Прогресс хранится в этом браузере.</p>'+btn('close','Понятно','gold'));break;
+ case 'help':popup('Как заниматься','<p>Выберите для каждого слова один из двух вариантов. Начать можно с любого слова.</p><p>Верный суффикс займёт своё место. Неверный вариант упадёт в витрину. После перехода к следующему ряду одинаковые таблички объединяются. Нажмите на любую табличку, чтобы увидеть пояснение. Восклицательный знак отмечает особые случаи. По кнопке «Итоги» открывается вся витрина без повторов. Если вы ошиблись, заполните пропуск оставшимся вариантом.</p><p>Когда вы заполните весь ряд, появится вывод. Чтобы выбрать другой суффикс, нажмите «Ряд».</p><p>В конце блока существительных есть отдельный ряд для сравнения <b>‑инств‑</b> и <b>‑енств‑</b>. В нём оба суффикса существуют. В режиме «Вперемешку» собрано 111 заданий из основных рядов. На двух слайдах по восемь слов. В слове «суета» проверяем написание букв в корне. Нажмите на знак вопроса рядом с готовым словом, чтобы увидеть разбор. Золотой значок подскажет, где ещё встречается это сочетание букв.</p><p>Кнопка с книгой открывает раздел «Особые случаи».</p><p>В журнале «Ошибки» можно повторить трудные слова. Слово считается исправленным, если при повторении вы сразу выбрали верный вариант.</p><p>Прогресс хранится в этом браузере.</p>'+btn('close','Понятно','gold'));break;
  case 'close':dlg.close();break;
  case 'next':{let k=pos(),l=lists().length;for(let n=1;n<=l;n++){if(!complete((k+n)%l)){change(S.mode,(k+n)%l);return}}report();break}
  case 'reset':popup('Начать заново?', '<p>Можно повторить текущий ряд или очистить весь прогресс вместе с журналом ошибок.</p><div class="actions">'+btn('again','Повторить ряд','gold')+btn('erase','Сбросить весь прогресс','outline')+'</div>');break;
